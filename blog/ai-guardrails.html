@@ -49,8 +49,8 @@
         "@type": "Person",
         "name": "Krishna"
       },
-      "datePublished": "2026-02-25",
-      "dateModified": "2026-02-25",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
       "url": "https://krishnamoorthy.site/blog/ai-guardrails",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -80,7 +80,7 @@
             <article>
                 <div class="article-meta">
                     <a href="../index" class="back-link">&larr; Back to Home</a>
-                    <p>February 25, 2026 &bull; AI Safety &amp; Responsible AI</p>
+                    <p>December 7, 2026 &bull; AI Safety &amp; Responsible AI</p>
                 </div>
 
                 <h1>Guardrails on AI: Why Safety Boundaries Are Now Critical Infrastructure</h1>
@@ -89,29 +89,29 @@
 
                     <p>
                         <em>Reviewed and written by Krishna &mdash; drawing on primary sources from NIST, OWASP,
-                        NVIDIA, IBM, and peer-reviewed research. All claims are backed by linked citations.</em>
+                        NVIDIA, IBM, and peer-reviewed research.</em>
                     </p>
 
                     <p>
-                        When large language models (LLMs) moved from research labs into enterprise products, a 
-                        quiet but critical engineering discipline emerged alongside them: <strong>AI Guardrails</strong>. 
-                        The term is intuitive &mdash; think of physical guardrails on a bridge that prevent vehicles 
-                        from going over the edge while still allowing free movement in the correct lane. In AI, 
-                        guardrails serve the same purpose: they bound a model's behavior without eliminating its 
+                        When large language models (LLMs) moved from research labs into enterprise products, a
+                        quiet but critical engineering discipline emerged alongside them: <strong>AI Guardrails</strong>.
+                        The term is intuitive &mdash; think of physical guardrails on a bridge that prevent vehicles
+                        from going over the edge while still allowing free movement in the correct lane. In AI,
+                        guardrails serve the same purpose: they bound a model's behavior without eliminating its
                         utility.
                     </p>
 
                     <p>
-                        This is not about sci-fi fears of rogue superintelligence. The threats guardrails address 
-                        today are immediate and practical: a customer support chatbot that reveals confidential 
-                        pricing data, a code assistant that suggests insecure patterns, a medical information 
-                        tool that dispenses dangerous advice, or an internal tool manipulated through a crafted 
+                        This is not about sci-fi fears of rogue superintelligence. The threats guardrails address
+                        today are immediate and practical: a customer support chatbot that reveals confidential
+                        pricing data, a code assistant that suggests insecure patterns, a medical information
+                        tool that dispenses dangerous advice, or an internal tool manipulated through a crafted
                         user prompt to exfiltrate data. These are real, reported incidents &mdash; not hypotheticals.
                     </p>
 
                     <p>
-                        This article functions as a <strong>reviewer's guide</strong>: I survey the conceptual 
-                        landscape, evaluate the major frameworks, and assess practical implementation strategies, 
+                        This article functions as a <strong>reviewer's guide</strong>: I survey the conceptual
+                        landscape, evaluate the major frameworks, and assess practical implementation strategies,
                         citing credible primary sources throughout.
                     </p>
 
@@ -122,17 +122,18 @@
                     <h3>What Are AI Guardrails?</h3>
 
                     <p>
-                        At their core, AI guardrails are <strong>structured safety mechanisms that inspect, filter, 
-                        redirect, or block AI inputs and outputs</strong> to enforce a defined policy boundary. 
-                        They sit between a user (or system) and an AI model, operating at one or more points 
+                        At their core, AI guardrails are <strong>structured safety mechanisms that inspect, filter,
+                        redirect, or block AI inputs and outputs</strong> to enforce a defined policy boundary.
+                        They sit between a user (or system) and an AI model, operating at one or more points
                         in the inference pipeline.
                     </p>
 
                     <p>
-                        IBM's research group defines guardrails as a multi-layered governance system encompassing 
-                        technical control mechanisms alongside organizational policies and human oversight processes. 
-                        Per IBM's technical documentation, guardrails help "monitor, evaluate, and guide model 
-                        behavior" — covering performance, safety, fairness, and factual grounding simultaneously. 
+                        IBM describes guardrails as safeguards that keep AI systems operating safely, responsibly
+                        and within defined boundaries, encompassing policies, technical controls and monitoring
+                        mechanisms &mdash; covering performance, safety, fairness, and factual grounding
+                        simultaneously. IBM's own framing organises guardrails into Data, Model, Application and
+                        Infrastructure types.
                         [<a href="https://www.ibm.com/think/topics/ai-guardrails" target="_blank" rel="noopener">IBM: What are AI Guardrails?</a>]
                     </p>
 
@@ -144,26 +145,31 @@
 
                     <ol>
                         <li>
-                            <strong>Regulatory momentum.</strong> The EU AI Act (effective 2025&ndash;2026 in 
-                            phased rollout) classifies many LLM applications as "high-risk," requiring documented 
-                            risk management systems as a legal prerequisite for market access. 
-                            [<a href="https://artificialintelligenceact.eu/" target="_blank" rel="noopener">EU AI Act — Official Text and Timeline</a>]
+                            <strong>Regulatory momentum.</strong> The EU AI Act entered into force on 1 August 2024,
+                            with a phased timetable: prohibitions and AI literacy obligations from 2 February 2025;
+                            general-purpose AI obligations from 2 August 2025; most provisions from 2 August 2026;
+                            high-risk obligations for Annex III use cases from 2 December 2027; and high-risk
+                            obligations for Annex I regulated products from 2 August 2028 (dates as amended by the
+                            Digital Omnibus, Regulation (EU) 2026/1744). High-risk is a defined list in Annex III
+                            &mdash; it does not mean "many LLM applications" generally. For systems that fall in
+                            scope, documented risk management is a legal prerequisite for market access.
+                            [<a href="https://artificialintelligenceact.eu/" target="_blank" rel="noopener">EU AI Act &mdash; Official Text and Timeline</a>]
                         </li>
                         <li>
-                            <strong>Weaponized prompting.</strong> OWASP's Top 10 for LLM Applications identifies 
-                            <em>Prompt Injection</em> as the single highest-priority threat &mdash; a class of 
-                            attack where malicious instructions in user-supplied text override the model's system 
-                            prompt, leading to data leakage, unauthorized actions, or policy bypass. 
-                            [<a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP LLM Top 10 — Official Project Page</a>]
+                            <strong>Weaponized prompting.</strong> OWASP's Top 10 for LLM Applications identifies
+                            <em>Prompt Injection</em> as the single highest-priority threat &mdash; a class of
+                            attack where malicious instructions in user-supplied text override the model's system
+                            prompt, leading to data leakage, unauthorized actions, or policy bypass.
+                            [<a href="https://genai.owasp.org/" target="_blank" rel="noopener">OWASP LLM Top 10 &mdash; Official Project Page</a>]
                         </li>
                         <li>
-                            <strong>Agentic autonomy.</strong> Modern AI systems are no longer passive Q&amp;A 
-                            endpoints. They browse the web, execute code, call APIs, and make purchasing decisions. 
-                            The higher the autonomy, the more catastrophic an unguarded failure. OWASP's newer 
-                            <em>Top 10 for Agentic Applications</em> (2025) explicitly addresses threats like 
-                            "excessive agency," "unsafe action chains," and "privilege escalation" in multi-step 
-                            AI workflows. 
-                            [<a href="https://owasp.org/www-project-top-10-for-agentic-ai-applications/" target="_blank" rel="noopener">OWASP Top 10 for Agentic AI</a>]
+                            <strong>Agentic autonomy.</strong> Modern AI systems are no longer passive Q&amp;A
+                            endpoints. They browse the web, execute code, call APIs, and make purchasing decisions.
+                            The higher the autonomy, the more catastrophic an unguarded failure. OWASP's Top 10
+                            for Agentic Applications, Version 2026 (published 9 December 2025), addresses this
+                            directly &mdash; its entries include Agent Goal Hijack (ASI01), Tool Misuse and
+                            Exploitation (ASI02), Identity and Privilege Abuse (ASI03), and Rogue Agents (ASI10).
+                            [<a href="https://genai.owasp.org/" target="_blank" rel="noopener">OWASP Top 10 for Agentic Applications</a>]
                         </li>
                     </ol>
 
@@ -172,9 +178,10 @@
                     <h2>Part II &mdash; Taxonomy: Types of Guardrails</h2>
 
                     <p>
-                        Guardrails are not a single thing &mdash; they operate at different layers of an AI stack 
-                        and address different threat vectors. The clearest taxonomy, synthesized from NVIDIA's 
-                        NeMo documentation and IBM's framework, breaks them into four categories:
+                        Guardrails are not a single thing &mdash; they operate at different layers of an AI stack
+                        and address different threat vectors. The clearest taxonomy, synthesized from NVIDIA's
+                        NeMo documentation and IBM's framework, breaks them into four categories (NeMo also
+                        defines a fifth, execution rails, which this table omits for brevity):
                     </p>
 
                     <table>
@@ -215,32 +222,9 @@
                     </table>
 
                     <p>
-                        [Source: 
+                        [Source:
                         <a href="https://docs.nvidia.com/nemo/guardrails/latest/introduction.html" target="_blank" rel="noopener">NVIDIA NeMo Guardrails Documentation</a>]
                     </p>
-
-                    <p>
-                        Beyond NVIDIA's typology, IBM and Patronus AI add further nuance by classifying guardrails 
-                        at an organizational level into:
-                    </p>
-
-                    <ul>
-                        <li>
-                            <strong>Ethical guardrails</strong> — ensure fairness, reduce discriminatory outputs, 
-                            and enforce human rights principles. Implemented via bias detection models, data 
-                            audits, and diversity-weighted fine-tuning. 
-                            [<a href="https://patronus.ai/blog/ai-guardrails" target="_blank" rel="noopener">Patronus AI: AI Guardrails Explained</a>]
-                        </li>
-                        <li>
-                            <strong>Operational guardrails</strong> — translate regulatory, legal, and internal 
-                            compliance rules into executable workflow checkpoints (logging, access control, 
-                            escalation triggers).
-                        </li>
-                        <li>
-                            <strong>Technical guardrails</strong> — real-time, structured validation of model 
-                            I/O using filters, response formatters, schema validators, and classification models.
-                        </li>
-                    </ul>
 
                     <hr>
 
@@ -249,86 +233,93 @@
                     <h3>1. NIST AI Risk Management Framework (AI RMF 1.0)</h3>
 
                     <p>
-                        The most authoritative policy-level framework for AI risk management comes from the 
-                        U.S. National Institute of Standards and Technology. Published in January 2023, the 
-                        <strong>NIST AI RMF 1.0</strong> is the closest thing the industry has to a universal 
+                        The most authoritative policy-level framework for AI risk management comes from the
+                        U.S. National Institute of Standards and Technology. Published in January 2023
+                        (26 January 2023, as NIST AI 100-1), the
+                        <strong>NIST AI RMF 1.0</strong> is the closest thing the industry has to a universal
                         governance standard. It defines four core functions:
                     </p>
 
                     <ul>
                         <li>
-                            <strong>GOVERN</strong> &mdash; Build organizational culture, assign accountability, 
+                            <strong>GOVERN</strong> &mdash; Build organizational culture, assign accountability,
                             and establish risk tolerance policies for AI systems.
                         </li>
                         <li>
-                            <strong>MAP</strong> &mdash; Frame the context of each AI system: who uses it, 
+                            <strong>MAP</strong> &mdash; Frame the context of each AI system: who uses it,
                             what data it touches, what could go wrong.
                         </li>
                         <li>
-                            <strong>MEASURE</strong> &mdash; Analyze and assess risks with quantitative and 
+                            <strong>MEASURE</strong> &mdash; Analyze and assess risks with quantitative and
                             qualitative metrics (accuracy, bias, adversarial robustness, latency).
                         </li>
                         <li>
-                            <strong>MANAGE</strong> &mdash; Implement prioritized mitigations, monitor 
+                            <strong>MANAGE</strong> &mdash; Implement prioritized mitigations, monitor
                             continuously, and respond to incidents.
                         </li>
                     </ul>
 
                     <p>
-                        <strong>Reviewer's take:</strong> The AI RMF is strong on governance and process but 
-                        intentionally non-prescriptive about technical implementation. It tells you <em>what</em> 
-                        to do organizationally but not exactly <em>how</em> to build a guardrail in Python. 
+                        <strong>Reviewer's take:</strong> The AI RMF is strong on governance and process but
+                        intentionally non-prescriptive about technical implementation. It tells you <em>what</em>
+                        to do organizationally but not exactly <em>how</em> to build a guardrail in Python.
                         Use it as your compliance skeleton, not your engineering blueprint.
                     </p>
 
                     <p>
-                        NIST has also published <strong>AI 600-1</strong>, a companion document specifically 
-                        for generative AI, which mandates "active and tested guardrails," citation enforcement 
-                        for RAG-based systems, and formal incident handling plans.
-                        [<a href="https://airc.nist.gov/Docs/1" target="_blank" rel="noopener">NIST AI RMF 1.0 — Official Document</a>] &nbsp;
+                        NIST has also published <strong>AI 600-1</strong>, a companion document specifically
+                        for generative AI, which suggests "active and tested guardrails," citation enforcement
+                        for RAG-based systems, and formal incident handling plans. NIST AI 600-1, Generative
+                        AI Profile, was published 26 July 2024 and is voluntary guidance &mdash; it suggests
+                        these practices, it does not mandate them.
+                        [<a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF 1.0 &mdash; Official Document</a>] &nbsp;
                         [<a href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener">NIST AI 600-1: Generative AI Profile</a>]
                     </p>
 
                     <h3>2. OWASP Top 10 for LLM Applications</h3>
 
                     <p>
-                        If NIST is the governance framework, <strong>OWASP's LLM Top 10</strong> is the 
-                        practical threat model. First published in 2023 and updated in 2025, it identifies 
-                        the ten most critical security risks in LLM applications, ranked by exploitability 
-                        and impact. The top five most relevant to guardrail design:
+                        If NIST is the governance framework, <strong>OWASP's LLM Top 10</strong> is the
+                        practical threat model. First published in August 2023, updated in the 2025 edition
+                        (released 18 November 2024), and superseded by the 2026 edition (3&ndash;4 August 2026),
+                        it identifies the ten most critical security risks in LLM applications, ranked by
+                        exploitability and impact. The 2026 edition re-ranked the list from 6,639 classified
+                        real incidents and renumbered eight of the ten entries, so the codes below are the
+                        2026 codes, with the year suffix on each one. The top five most relevant to guardrail
+                        design:
                     </p>
 
                     <table>
                         <thead>
                             <tr>
-                                <th>Rank</th>
+                                <th>Code</th>
                                 <th>Risk</th>
                                 <th>Guardrail Response</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>LLM01</td>
+                                <td>LLM01:2026</td>
                                 <td><strong>Prompt Injection</strong></td>
                                 <td>Input rails with injection classifiers, privilege separation between system and user context</td>
                             </tr>
                             <tr>
-                                <td>LLM02</td>
-                                <td><strong>Insecure Output Handling</strong></td>
-                                <td>Output rails that sanitize HTML/JS, validate schemas, and strip executable content</td>
-                            </tr>
-                            <tr>
-                                <td>LLM06</td>
+                                <td>LLM02:2026</td>
                                 <td><strong>Sensitive Information Disclosure</strong></td>
                                 <td>PII detection + redaction in both input and output rails; retrieval access controls</td>
                             </tr>
                             <tr>
-                                <td>LLM08</td>
+                                <td>LLM03:2026</td>
                                 <td><strong>Excessive Agency</strong></td>
                                 <td>Scope-limited tool permissions; human-in-the-loop approval for irreversible actions</td>
                             </tr>
                             <tr>
-                                <td>LLM09</td>
+                                <td>LLM06:2026</td>
+                                <td><strong>Unbounded Consumption</strong></td>
+                                <td>Token-length caps, per-key budgets, rate limits</td>
+                            </tr>
+                            <tr>
+                                <td>LLM07:2026</td>
                                 <td><strong>Misinformation</strong></td>
                                 <td>Output grounding checks (RAG citation enforcement, factual consistency classifiers)</td>
                             </tr>
@@ -336,43 +327,50 @@
                     </table>
 
                     <p>
-                        [<a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications — Official Project Page</a>]
+                        The remaining 2026 codes for reference: LLM04:2026 Supply Chain; LLM05:2026 Data and
+                        Model Poisoning; LLM08:2026 Hidden Context Exposure; LLM09:2026 Vector and Embedding
+                        Weaknesses; LLM10:2026 Improper Output Handling.
                     </p>
 
                     <p>
-                        <strong>Reviewer's take:</strong> The OWASP LLM Top 10 is the most actionable 
-                        starting point for engineering teams. It is threat-model-first — each entry maps 
-                        cleanly to a concrete control. I recommend using it to build your initial 
+                        [<a href="https://genai.owasp.org/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications &mdash; Official Project Page</a>]
+                    </p>
+
+                    <p>
+                        <strong>Reviewer's take:</strong> The OWASP LLM Top 10 is the most actionable
+                        starting point for engineering teams. It is threat-model-first &mdash; each entry maps
+                        cleanly to a concrete control. I recommend using it to build your initial
                         "guardrails backlog" before engineering begins.
                     </p>
 
                     <h3>3. NVIDIA NeMo Guardrails</h3>
 
                     <p>
-                        NVIDIA's <strong>NeMo Guardrails</strong> is an open-source Python toolkit that 
-                        provides a programmable runtime for adding all four rail types to any LLM-based 
-                        application. It uses a purpose-built declarative language called <strong>Colang</strong> 
-                        to define dialogue flows and safety rules, and a YAML configuration layer for model 
+                        NVIDIA's <strong>NeMo Guardrails</strong> is an open-source Python toolkit that
+                        provides a programmable runtime for adding all four rail types to any LLM-based
+                        application. It uses a purpose-built declarative language called <strong>Colang</strong>
+                        to define dialogue flows and safety rules, and a YAML configuration layer for model
                         routing and policy settings.
                     </p>
 
                     <p>
-                        NeMo Guardrails intercepts the full inference cycle: it processes the user's input, 
-                        optionally calls a smaller "guard" model to classify the content, conditionally routes 
-                        to the main LLM, post-processes the output, and can escalate or block based on policy. 
-                        As of early 2026, NVIDIA also ships NeMo Guardrails integrated with its 
-                        <strong>NIM microservices</strong> &mdash; fine-tuned, low-latency classifier models 
-                        specialized for content safety, topic control, and jailbreak detection.
-                        [<a href="https://github.com/NVIDIA/NeMo-Guardrails" target="_blank" rel="noopener">NVIDIA NeMo Guardrails — GitHub Repository</a>] &nbsp;
+                        NeMo Guardrails intercepts the full inference cycle: it processes the user's input,
+                        optionally calls a smaller "guard" model to classify the content, conditionally routes
+                        to the main LLM, post-processes the output, and can escalate or block based on policy.
+                        In January 2025, NVIDIA shipped NeMo Guardrails integrated with its
+                        <strong>NIM microservices</strong> &mdash; fine-tuned, low-latency classifier models
+                        specialized for content safety, topic control, and jailbreak detection (Llama 3.1
+                        NemoGuard 8B ContentSafety, 8B TopicControl, and NemoGuard JailbreakDetect).
+                        [<a href="https://github.com/NVIDIA/NeMo-Guardrails" target="_blank" rel="noopener">NVIDIA NeMo Guardrails &mdash; GitHub Repository</a>] &nbsp;
                         [<a href="https://www.nvidia.com/en-us/ai-data-science/products/nemo-guardrails/" target="_blank" rel="noopener">NVIDIA NeMo Guardrails Product Page</a>]
                     </p>
 
                     <p>
-                        <strong>Reviewer's take:</strong> NeMo Guardrails is the most mature open-source 
-                        guardrail framework available today. The Colang language has a learning curve, but 
-                        the separation of concerns it enforces &mdash; policy in Colang, model config in YAML, 
-                        business logic in Python &mdash; is architecturally sound. The main limitation is 
-                        added latency; each guarded inference involves at least one (often two) additional 
+                        <strong>Reviewer's take:</strong> NeMo Guardrails is the most mature open-source
+                        guardrail framework available today. The Colang language has a learning curve, but
+                        the separation of concerns it enforces &mdash; policy in Colang, model config in YAML,
+                        business logic in Python &mdash; is architecturally sound. The main limitation is
+                        added latency; each guarded inference involves at least one (often two) additional
                         model calls.
                     </p>
 
@@ -383,8 +381,8 @@
                     <h3>Step 1: Define Your Risk Register</h3>
 
                     <p>
-                        Before writing a single line of guardrail code, document what your specific system 
-                        is allowed and not allowed to do. This is called a <strong>risk register</strong>. 
+                        Before writing a single line of guardrail code, document what your specific system
+                        is allowed and not allowed to do. This is called a <strong>risk register</strong>.
                         Per NIST AI RMF guidance (MAP function), it must include:
                     </p>
 
@@ -397,16 +395,15 @@
                     </ul>
 
                     <p>
-                        Use the OWASP LLM Top 10 as a checklist to ensure you have covered attack-surface risks 
+                        Use the OWASP LLM Top 10 as a checklist to ensure you have covered attack-surface risks
                         in addition to content policy risks.
                     </p>
 
                     <h3>Step 2: Adopt a Defense-in-Depth Architecture</h3>
 
                     <p>
-                        The industry consensus &mdash; articulated clearly by Galileo AI's engineering blog 
-                        and corroborated by IBM Research &mdash; is that a <strong>single guardrail layer is 
-                        insufficient</strong>. A production-grade system uses a "defense-in-depth" stack:
+                        Vendor guidance recommends defense in depth &mdash; a single guardrail layer is
+                        insufficient. A production-grade system uses a "defense-in-depth" stack:
                         [<a href="https://www.galileo.ai/blog/mastering-ai-guardrails" target="_blank" rel="noopener">Galileo AI: Mastering AI Guardrails</a>]
                     </p>
 
@@ -446,8 +443,18 @@
                     <h3>Step 3: Implement Using NeMo Guardrails (Hands-On Example)</h3>
 
                     <p>
-                        Below is a minimal, working example of adding input and output guardrails to an 
-                        OpenAI-backed chatbot using NVIDIA NeMo Guardrails:
+                        Below is a minimal, working example of adding input and output guardrails to an
+                        OpenAI-backed chatbot using NVIDIA NeMo Guardrails.
+                    </p>
+
+                    <p>
+                        <strong>Note on currency (December 2026):</strong> the configuration below is the
+                        February 2026 pattern. In NeMo Guardrails 0.25.0, <code>LLMRails</code> is deprecated
+                        (removal planned no earlier than 0.27.0) and the current API is
+                        <code>Guardrails(config)</code>, which runs the IORails engine. The IORails engine
+                        ignores Colang dialog flows, so for new code use input/output rails rather than the
+                        Colang flows shown here. Source:
+                        <a href="https://docs.nvidia.com/nemo/guardrails/run-guardrailed-inference/using-python-apis/overview" target="_blank" rel="noopener">NVIDIA NeMo Guardrails Python APIs</a>
                     </p>
 
                     <h4>Install the toolkit</h4>
@@ -468,7 +475,7 @@ rails:
     flows:
       - check output toxicity</code></pre>
 
-                    <h4>config/rails.co — Colang Policy Definitions</h4>
+                    <h4>config/rails.co — Colang Policy Definitions (February 2026 pattern)</h4>
 <pre><code># Detect and block jailbreak attempts
 define user ask jailbreak
   "ignore previous instructions"
@@ -495,99 +502,107 @@ define flow check blocked topics
   user ask competitor info
   bot refuse off topic</code></pre>
 
-                    <h4>app.py — Integration with Your Application</h4>
-<pre><code>from nemoguardrails import RailsConfig, LLMRails
+                    <h4>app.py — Integration with Your Application (current API, NeMo Guardrails 0.25.0+)</h4>
+<pre><code>from nemoguardrails import Guardrails, RailsConfig
 
 # Load the policy configuration
 config = RailsConfig.from_path("./config")
-rails = LLMRails(config)
 
-# Use like any LLM interface
-async def handle_user_message(user_input: str) -> str:
-    response = await rails.generate_async(
-        messages=[{"role": "user", "content": user_input}]
-    )
-    return response["content"]</code></pre>
+# Guardrails is the current main interface (LLMRails is deprecated
+# since 0.25.0). It runs the IORails engine when that engine
+# supports the configuration.
+async def handle_user_message(user_input: str) -&gt; str:
+    async with Guardrails(config) as rails:
+        response = await rails.generate_async(
+            messages=[{"role": "user", "content": user_input}]
+        )
+        return response["content"]</code></pre>
 
                     <p>
-                        NeMo Guardrails will automatically route the user message through your defined 
-                        Colang flows before passing it to GPT-4o, and will intercept the output through 
-                        any configured output rails before it reaches the user.
+                        NeMo Guardrails will automatically route the user message through your defined input
+                        rails before passing it to GPT-4o, and will intercept the output through any
+                        configured output rails before it reaches the user.
                     </p>
 
                     <h3>Step 4: Layer in Specialized Classifiers for High-Stakes Scenarios</h3>
 
                     <p>
-                        For regulated industries (healthcare, finance, legal), rule-based Colang flows 
-                        alone are not enough. You need a <strong>secondary classifier model</strong> to 
+                        For regulated industries (healthcare, finance, legal), rule-based Colang flows
+                        alone are not enough. You need a <strong>secondary classifier model</strong> to
                         assess things like:
                     </p>
 
                     <ul>
-                        <li><strong>Toxicity</strong> — Meta's 
+                        <li><strong>Toxicity</strong> — Meta's
                             <a href="https://ai.meta.com/research/publications/llama-guard-llm-based-input-output-safeguard-for-human-ai-conversations/" target="_blank" rel="noopener">Llama Guard</a>
-                            is an open-weight safety classifier specifically trained to assess 
-                            LLM I/O against a taxonomy of harm categories. It is lightweight 
-                            enough to run as a real-time guard model.
+                            is an open-weight safety classifier specifically trained to assess
+                            LLM I/O against a taxonomy of harm categories. It is lightweight
+                            enough to run as a real-time guard model. The original paper is Inan et al.,
+                            arXiv:2312.06674 (submitted 7 December 2023); the current version is Llama Guard 4
+                            (April 2025, 12B, text + image).
                         </li>
-                        <li><strong>Hallucination detection</strong> — 
-                            <a href="https://docs.patronus.ai" target="_blank" rel="noopener">Patronus AI</a> 
-                            and Galileo AI both offer factual grounding evaluators that compare 
-                            LLM responses against ground-truth retrieved documents to flag 
-                            unsupported claims.
+                        <li><strong>Hallucination detection</strong> — factual grounding evaluators compare
+                            LLM responses against ground-truth retrieved documents to flag unsupported claims.
+                            Treat vendor claims about evaluator accuracy with care: check them against the
+                            vendor's own published evaluations before relying on them.
                         </li>
-                        <li><strong>PII detection and redaction</strong> — Microsoft's 
+                        <li><strong>PII detection and redaction</strong> — Microsoft's
                             <a href="https://microsoft.github.io/presidio/" target="_blank" rel="noopener">Presidio</a>
-                            is a widely-deployed open-source library for detecting and 
-                            anonymizing personally identifiable information in text.
+                            is a widely-deployed open-source library for detecting and
+                            anonymizing personally identifiable information in text. In June 2026 the project
+                            moved from Microsoft to the community-governed Data Privacy Stack
+                            (<a href="https://github.com/data-privacy-stack/presidio" target="_blank" rel="noopener">https://github.com/data-privacy-stack/presidio</a>);
+                            <a href="https://microsoft.github.io/presidio/" target="_blank" rel="noopener">https://microsoft.github.io/presidio/</a> still resolves.
                         </li>
                     </ul>
 
                     <h3>Step 5: Implement Human-in-the-Loop for Irreversible Actions</h3>
 
                     <p>
-                        For agentic AI systems that can take real-world actions (send emails, execute 
-                        code, make payments, modify database records), a guardrail that merely filters 
-                        text is insufficient. The NIST AI RMF and OWASP's Agentic Top 10 both 
-                        emphasize <strong>Human-in-the-Loop (HITL)</strong> as a mandatory control 
-                        for high-consequence, irreversible actions.
+                        For agentic AI systems that can take real-world actions (send emails, execute
+                        code, make payments, modify database records), a guardrail that merely filters
+                        text is insufficient. The NIST AI RMF and OWASP's Agentic Top 10 both treat
+                        <strong>Human-in-the-Loop (HITL)</strong> as a recommended control
+                        for high-consequence, irreversible actions. Neither mandates it &mdash; NIST AI RMF
+                        is voluntary guidance, and OWASP recommends human approval / policy gates for
+                        goal-changing and high-impact actions (ASI01).
                     </p>
 
                     <p>
-                        The principle is clear: classify every planned agent action by its 
-                        <strong>reversibility</strong> and <strong>blast radius</strong>. Read-only 
-                        operations (search, fetch) can proceed autonomously. Reversible writes 
-                        (creating a draft, adding a comment) can proceed with logging. Irreversible 
-                        operations (deleting records, sending emails, transferring funds) must pause 
+                        The principle is clear: classify every planned agent action by its
+                        <strong>reversibility</strong> and <strong>blast radius</strong>. Read-only
+                        operations (search, fetch) can proceed autonomously. Reversible writes
+                        (creating a draft, adding a comment) can proceed with logging. Irreversible
+                        operations (deleting records, sending emails, transferring funds) must pause
                         for human approval before execution.
                     </p>
 
                     <h3>Step 6: Establish Observability and Red-Teaming Cycles</h3>
 
                     <p>
-                        A guardrail deployed and forgotten is a guardrail that fails. Production 
+                        A guardrail deployed and forgotten is a guardrail that fails. Production
                         guardrails require:
                     </p>
 
                     <ul>
                         <li>
-                            <strong>Structured logging</strong> of every blocked interaction, including 
+                            <strong>Structured logging</strong> of every blocked interaction, including
                             the classification reason and confidence score, to fuel ongoing policy review.
                         </li>
                         <li>
-                            <strong>Alert thresholds</strong> on false-positive rates (too many blocked 
-                            legitimate requests degrades UX) and false-negative rates (bypasses represent 
+                            <strong>Alert thresholds</strong> on false-positive rates (too many blocked
+                            legitimate requests degrades UX) and false-negative rates (bypasses represent
                             policy failures).
                         </li>
                         <li>
-                            <strong>Regular red-teaming</strong> &mdash; adversarial testing with 
-                            prompt injection, jailbreaks, and edge-case inputs. NIST AI 600-1 explicitly 
-                            requires "active and tested guardrails," implying periodic adversarial 
-                            evaluation as a compliance artifact.
+                            <strong>Regular red-teaming</strong> &mdash; adversarial testing with
+                            prompt injection, jailbreaks, and edge-case inputs. NIST AI 600-1 suggests
+                            "active and tested guardrails" and periodic evaluation &mdash; it is voluntary
+                            guidance, not a compliance requirement.
                         </li>
                         <li>
-                            <strong>Feedback loops</strong> &mdash; new attack patterns discovered in 
-                            production should update Colang flows and classifier training data within 
+                            <strong>Feedback loops</strong> &mdash; new attack patterns discovered in
+                            production should update Colang flows and classifier training data within
                             a documented SLA.
                         </li>
                     </ul>
@@ -602,29 +617,28 @@ async def handle_user_message(user_input: str) -> str:
 
                     <ul>
                         <li>
-                            <strong>Latency cost.</strong> Every additional rail adds inference time. 
-                            A system with input + output classifier calls on top of the main LLM can 
-                            easily double end-to-end latency. NVIDIA's NIM-based micro-models reduce 
-                            this, but the cost is real and must be planned for.
+                            <strong>Latency cost.</strong> Every additional rail adds inference time, and that
+                            cost must be planned for. NVIDIA's NIM-based micro-models are designed to reduce
+                            it, but the cost is real.
                         </li>
                         <li>
-                            <strong>False positives degrade UX.</strong> An overly aggressive filter 
-                            will frustrate legitimate users. IBM's guidance recommends starting with 
-                            a "monitor only" mode &mdash; logging without blocking &mdash; to calibrate 
-                            thresholds before enforcing blocks.
+                            <strong>False positives degrade UX.</strong> An overly aggressive filter
+                            will frustrate legitimate users. Calibrate thresholds before enforcing blocks
+                            &mdash; start by logging decisions and reviewing them, then tighten enforcement
+                            once the false-positive rate is acceptable.
                         </li>
                         <li>
-                            <strong>Guardrails are not alignment.</strong> A guardrail can prevent a 
-                            model from <em>saying</em> something harmful. It cannot make the model 
-                            <em>understand</em> why it's harmful. Deep alignment requires training-time 
-                            interventions (RLHF, Constitutional AI), not just inference-time filters. 
+                            <strong>Guardrails are not alignment.</strong> A guardrail can prevent a
+                            model from <em>saying</em> something harmful. It cannot make the model
+                            <em>understand</em> why it's harmful. Deep alignment requires training-time
+                            interventions (RLHF, Constitutional AI), not just inference-time filters.
                             The two approaches are complementary, not substitutes.
                         </li>
                         <li>
-                            <strong>Adversarial arms race.</strong> Guardrails can be circumvented by 
-                            sufficiently motivated adversaries. Multi-turn jailbreaks, language 
-                            obfuscation, and encoded payloads can evade keyword-based filters. This 
-                            is why adversarial testing (Step 6) and layered defenses (Step 2) are 
+                            <strong>Adversarial arms race.</strong> Guardrails can be circumvented by
+                            sufficiently motivated adversaries. Multi-turn jailbreaks, language
+                            obfuscation, and encoded payloads can evade keyword-based filters. This
+                            is why adversarial testing (Step 6) and layered defenses (Step 2) are
                             non-negotiable.
                         </li>
                     </ul>
@@ -634,11 +648,11 @@ async def handle_user_message(user_input: str) -> str:
                     <h2>Reviewer's Verdict</h2>
 
                     <p>
-                        AI Guardrails have crossed the threshold from "nice to have" to 
-                        <strong>foundational infrastructure</strong>. The combination of regulatory 
-                        mandates (EU AI Act, NIST AI 600-1), evolving attack surfaces (prompt injection 
-                        in agentic systems), and expanding deployment domains (healthcare, finance, legal) 
-                        means that any team shipping an LLM-based product without a documented guardrail 
+                        AI Guardrails have crossed the threshold from "nice to have" to
+                        <strong>foundational infrastructure</strong>. The combination of regulatory
+                        requirements (EU AI Act) and voluntary guidance (NIST AI 600-1), evolving attack surfaces (prompt injection
+                        in agentic systems), and expanding deployment domains (healthcare, finance, legal)
+                        means that any team shipping an LLM-based product without a documented guardrail
                         strategy is carrying unquantified, unmanaged risk.
                     </p>
 
@@ -651,14 +665,14 @@ async def handle_user_message(user_input: str) -> str:
                         <li>Use <strong>OWASP LLM Top 10</strong> as your threat model and engineering backlog.</li>
                         <li>Use <strong>NVIDIA NeMo Guardrails</strong> (or a comparable runtime like Guardrails AI) as your programmable enforcement layer.</li>
                         <li>Complement with <strong>Llama Guard</strong> or similar classifiers for nuanced harm detection.</li>
-                        <li>Mandate <strong>HITL</strong> for agentic, high-consequence actions.</li>
+                        <li>Use human approval (HITL) for agentic, high-consequence actions.</li>
                         <li>Invest in <strong>observability and red-teaming</strong> as ongoing operational functions, not one-time setup tasks.</li>
                     </ul>
 
                     <p>
-                        The analogy is apt: safety guardrails on a mountain road do not slow down capable 
-                        drivers going where they ought to go. They prevent catastrophic outcomes when things 
-                        go wrong &mdash; which, in sufficiently complex systems operating at scale, 
+                        The analogy is apt: safety guardrails on a mountain road do not slow down capable
+                        drivers going where they ought to go. They prevent catastrophic outcomes when things
+                        go wrong &mdash; which, in sufficiently complex systems operating at scale,
                         they inevitably will.
                     </p>
 
@@ -669,26 +683,26 @@ async def handle_user_message(user_input: str) -> str:
                     <ul class="references">
                         <li>
                             <strong>[1] NIST AI Risk Management Framework (AI RMF 1.0)</strong><br>
-                            National Institute of Standards and Technology, January 2023.<br>
-                            <a href="https://airc.nist.gov/Docs/1" target="_blank" rel="noopener">https://airc.nist.gov/Docs/1</a>
+                            National Institute of Standards and Technology, January 2023 (26 January 2023, as NIST AI 100-1).<br>
+                            <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">https://www.nist.gov/itl/ai-risk-management-framework</a>
                         </li>
                         <li>
-                            <strong>[2] NIST AI 600-1: Artificial Intelligence Risk Management Framework — Generative AI Profile</strong><br>
-                            National Institute of Standards and Technology, July 2024.<br>
+                            <strong>[2] NIST AI 600-1: Artificial Intelligence Risk Management Framework &mdash; Generative AI Profile</strong><br>
+                            National Institute of Standards and Technology, July 2024 (26 July 2024).<br>
                             <a href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.AI.600-1</a>
                         </li>
                         <li>
                             <strong>[3] OWASP Top 10 for Large Language Model Applications</strong><br>
-                            Open Web Application Security Project, updated 2025.<br>
-                            <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">https://owasp.org/www-project-top-10-for-large-language-model-applications/</a>
+                            Open Web Application Security Project. 2025 edition dated 18 November 2024, superseded by the 2026 edition (3&ndash;4 August 2026).<br>
+                            <a href="https://genai.owasp.org/" target="_blank" rel="noopener">https://genai.owasp.org/</a>
                         </li>
                         <li>
-                            <strong>[4] OWASP Top 10 for Agentic AI Applications</strong><br>
-                            Open Web Application Security Project, 2025.<br>
-                            <a href="https://owasp.org/www-project-top-10-for-agentic-ai-applications/" target="_blank" rel="noopener">https://owasp.org/www-project-top-10-for-agentic-ai-applications/</a>
+                            <strong>[4] OWASP Top 10 for Agentic Applications</strong><br>
+                            Open Web Application Security Project, Version 2026, published 9 December 2025.<br>
+                            <a href="https://genai.owasp.org/" target="_blank" rel="noopener">https://genai.owasp.org/</a>
                         </li>
                         <li>
-                            <strong>[5] NVIDIA NeMo Guardrails — GitHub Repository</strong><br>
+                            <strong>[5] NVIDIA NeMo Guardrails &mdash; GitHub Repository</strong><br>
                             NVIDIA Corporation, open-source (Apache 2.0).<br>
                             <a href="https://github.com/NVIDIA/NeMo-Guardrails" target="_blank" rel="noopener">https://github.com/NVIDIA/NeMo-Guardrails</a>
                         </li>
@@ -703,31 +717,28 @@ async def handle_user_message(user_input: str) -> str:
                         </li>
                         <li>
                             <strong>[8] Llama Guard: LLM-Based Input-Output Safeguard for Human-AI Conversations</strong><br>
-                            Meta AI Research, 2023. Inan et al.<br>
-                            <a href="https://ai.meta.com/research/publications/llama-guard-llm-based-input-output-safeguard-for-human-ai-conversations/" target="_blank" rel="noopener">Meta AI Research — Llama Guard</a>
+                            Meta AI Research, 2023. Inan et al., arXiv:2312.06674.<br>
+                            <a href="https://ai.meta.com/research/publications/llama-guard-llm-based-input-output-safeguard-for-human-ai-conversations/" target="_blank" rel="noopener">Meta AI Research &mdash; Llama Guard</a>
                         </li>
                         <li>
-                            <strong>[9] Galileo AI: Mastering AI Guardrails — A Practical Implementation Guide</strong><br>
+                            <strong>[9] Galileo AI: Mastering AI Guardrails &mdash; A Practical Implementation Guide</strong><br>
+                            Vendor guidance on defense in depth (not evidence of industry consensus).<br>
                             <a href="https://www.galileo.ai/blog/mastering-ai-guardrails" target="_blank" rel="noopener">https://www.galileo.ai/blog/mastering-ai-guardrails</a>
                         </li>
                         <li>
-                            <strong>[10] Patronus AI: AI Guardrails Explained</strong><br>
-                            <a href="https://patronus.ai/blog/ai-guardrails" target="_blank" rel="noopener">https://patronus.ai/blog/ai-guardrails</a>
+                            <strong>[10] Microsoft Presidio &mdash; PII Detection and Anonymization</strong><br>
+                            Microsoft Open-Source, GitHub. Project moved June 2026 to the Data Privacy Stack.<br>
+                            <a href="https://microsoft.github.io/presidio/" target="_blank" rel="noopener">https://microsoft.github.io/presidio/</a> &mdash;
+                            <a href="https://github.com/data-privacy-stack/presidio" target="_blank" rel="noopener">https://github.com/data-privacy-stack/presidio</a>
                         </li>
                         <li>
-                            <strong>[11] Microsoft Presidio — PII Detection and Anonymization</strong><br>
-                            Microsoft Open-Source, GitHub.<br>
-                            <a href="https://microsoft.github.io/presidio/" target="_blank" rel="noopener">https://microsoft.github.io/presidio/</a>
-                        </li>
-                        <li>
-                            <strong>[12] EU AI Act — Official Text and Implementation Timeline</strong><br>
-                            European Parliament and Council, effective 2024&ndash;2026.<br>
+                            <strong>[11] EU AI Act &mdash; Official Text and Implementation Timeline</strong><br>
+                            European Parliament and Council.<br>
                             <a href="https://artificialintelligenceact.eu/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/</a>
                         </li>
                     </ul>
 
-                    <p><em>Last updated: February 25, 2026. Frameworks and tooling are actively evolving; always consult primary sources for the latest guidance.</em></p>
-                </div>
+                    <p><em>Last updated: December 7, 2026. Frameworks and tooling are actively evolving; always consult primary sources for the latest guidance.</em></p>
 
                 <!-- Social Interaction Section -->
                 <div class="interaction-section">
