@@ -72,9 +72,9 @@
 
                     <p>Cloud Run is the clearest illustration of one end of the spectrum. By default, a Cloud Run service scales to zero when nobody is calling it: the last container is removed, and a new one starts on demand when the next request arrives. That fits bursty, intermittent features, because you are not paying for idle capacity. Its cost is the cold start — the first request after a quiet period waits while a container starts — and the remedy, keeping a minimum number of instances warm, trades payment for readiness.</p>
 
-                    <p>Vertex AI endpoints sit at the other end of the same question. A deployed model runs on replicas, and you set a minimum and a maximum number, with autoscaling moving between them as demand changes. The minimum is always running, so there is no cold start of the Cloud Run kind — but no free idle either. Vertex AI also offers a scale-to-zero option, so the same trade exists here in a different form.</p>
+                    <p>Vertex AI endpoints sit at the other end of the same question. A deployed model runs on replicas, and you set a minimum and a maximum number, with autoscaling moving between them as demand changes. The minimum is always running, so there is no cold start of the Cloud Run kind — but no free idle either. Vertex AI also offers a scale-to-zero option, so the same trade exists here in a different form. It is a Preview feature, and unlike a Cloud Run cold start, where the first request waits, the first request after a Vertex AI scale-down is dropped with a 429 — “Model is not yet ready for inference” — while scale-up starts.</p>
 
-                    <p>The mistake to avoid is treating the maximum as a safety net you never have to think about. A maximum that is too low turns a traffic spike into failed requests. A maximum that is too high turns a spike — or a runaway client retrying failures — into a bill that grows without a ceiling. The maximum is a business decision as much as a technical one: how much traffic are you willing to serve at once, and what should happen to the rest.</p>
+                    <p>The mistake to avoid is treating the maximum as a safety net you never have to think about. A maximum that is too low turns a traffic spike into failed requests. A maximum that is too high turns a spike — or a runaway client retrying failures — into a bill that grows up to a very high ceiling. The maximum is a business decision as much as a technical one: how much traffic are you willing to serve at once, and what should happen to the rest.</p>
 
                     <h2>Safety Belongs in Layers, Not in One Place</h2>
 
@@ -82,7 +82,7 @@
 
                     <p>The first layer is built into the model itself. Gemini models carry safety settings that screen for categories such as hate speech, harassment, dangerous content, and sexually explicit material, with thresholds you can tune per request, and some protections cannot be switched off at all. Their limit is that they see only the model's own view of the request — they cannot know your policies, your data, or what counts as sensitive in your business.</p>
 
-                    <p>The second layer is Model Armor, Google Cloud's dedicated guardrail service, which screens prompts before they reach the model and responses after the model answers. Its filters cover the risks the model's own settings do not reach on their own: prompt injection and jailbreak attempts, sensitive data such as card numbers and credentials, malicious links, and the same responsibility categories as the built-in filters. It can be set to inspect only, or to inspect and block, and it can be wired directly into Vertex AI, so every call to a Gemini endpoint in a project passes through the same screening. That wiring matters: a safety layer each application must opt into will eventually be forgotten by one of them, while a layer wired into the platform applies to everything.</p>
+                    <p>The second layer is Model Armor, Google Cloud's dedicated guardrail service, which screens prompts before they reach the model and responses after the model answers. Its filters cover the risks the model's own settings do not reach on their own: prompt injection and jailbreak attempts, sensitive data such as card numbers and credentials, malicious links, and the same responsibility categories as the built-in filters. It can be set to inspect only, or to inspect and block, and it can be wired directly into Vertex AI, so every Gemini generateContent call in a project passes through the same screening. That wiring matters: a safety layer each application must opt into will eventually be forgotten by one of them, while a layer wired into the platform applies to every Gemini call — with one caveat: if Model Armor is unavailable or errors, the platform skips the screening step and continues processing the request, so an unscreened prompt or response can occasionally get through.</p>
 
                     <p>The third layer is your own application logic, and it is the one only you can build. It is the checks that know your business: that a support answer cites a real document, that a generated summary stays within the facts it was given, that a user can only ask about the data they are allowed to see. Grounding, covered in the previous post in this series, is part of this layer: an answer built from retrieved documents is checkable in a way that an answer built from memory is not. Think of safety as a stack — model filters, Model Armor, and your own checks — where each layer assumes the others might miss something, and the system is safe because of the combination, not because any single layer is perfect.</p>
 
@@ -131,13 +131,13 @@
                         <li>
                             <strong>Google Cloud:</strong>
                             <a href="https://docs.cloud.google.com/model-armor/model-armor-vertex-integration" target="_blank" rel="noopener">
-                                Model Armor integration with Vertex AI
+                                Integrate Model Armor with Gemini platform
                             </a>
                         </li>
                         <li>
                             <strong>Google Cloud:</strong>
                             <a href="https://docs.cloud.google.com/vertex-ai/docs/start/introduction-unified-platform?hl=en" target="_blank" rel="noopener">
-                                Overview of Vertex AI
+                                Introduction to machine learning on Gemini platform
                             </a>
                         </li>
                     </ul>

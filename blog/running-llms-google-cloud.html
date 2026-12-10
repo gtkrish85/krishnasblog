@@ -78,13 +78,13 @@
 
                     <p>That is a large responsibility, and it is the point. GKE is the option for workloads where the serving stack itself is the thing being tuned: custom batching behaviour, specific accelerator layouts, co-located services that share the cluster, or a serving setup that has to look the same across clouds because Kubernetes is the portability layer. If your team already runs Kubernetes well, GKE lets an LLM slot into machinery, habits, and tooling that already exist.</p>
 
-                    <p>The trade is the operating burden. Nodes, node pools, autoscaling, upgrades, accelerator drivers, and the serving engine's own configuration are all yours. A serving outage is your outage to diagnose, not a managed service's. The cost of that burden is easy to underestimate, because it arrives gradually: a little more operational attention each week, until one person is effectively the serving team. GKE earns its place when the control it gives is control you actually use — a custom serving setup, a shared platform, a multi-service architecture that genuinely needs orchestration. When the workload is a single model behind a single API, that control is often machinery in search of a reason.</p>
+                    <p>The trade is the operating burden. In Standard mode, nodes, node pools, autoscaling, upgrades, accelerator drivers, and the serving engine's own configuration are all yours. (In Autopilot mode, Google also manages the worker nodes, upgrades, and drivers.) A serving outage is your outage to diagnose, not a managed service's. The cost of that burden is easy to underestimate, because it arrives gradually: a little more operational attention each week, until one person is effectively the serving team. GKE earns its place when the control it gives is control you actually use — a custom serving setup, a shared platform, a multi-service architecture that genuinely needs orchestration. When the workload is a single model behind a single API, that control is often machinery in search of a reason.</p>
 
                     <h2>Cloud Run: Managed Containers, Your Serving Code</h2>
 
                     <p>Cloud Run sits between the other two. It runs containers without servers to manage, scaling them up and down with traffic — including, famously, down to zero when nobody is calling. You bring the container, which holds your application and whatever serving logic it contains; Google runs it, routes traffic to it, and scales it.</p>
 
-                    <p>For LLM work, Cloud Run's natural role is the application around the model rather than the model itself. It is an excellent home for the API that receives a request, prepares it, calls a model — whether that model lives on Vertex AI or elsewhere — applies guardrails or retrieval, and returns an answer. It is also a reasonable home for a small model served directly from a container, where the model fits comfortably in the container's resources and traffic is modest. What it is not designed for is heavy, accelerator-bound model serving at scale: the model that needs dedicated GPUs and careful batching belongs on a platform built for that shape.</p>
+                    <p>For LLM work, Cloud Run's natural role is the application around the model rather than the model itself. It is an excellent home for the API that receives a request, prepares it, calls a model — whether that model lives on Vertex AI or elsewhere — applies guardrails or retrieval, and returns an answer. It is also a reasonable home for a small model served directly from a container, where the model fits comfortably in the container's resources and traffic is modest. What it is not designed for is large-scale, accelerator-bound model serving beyond a single mid-range GPU: Cloud Run offers only one GPU per instance, with no multi-GPU, A100/H100, or TPU option, so a model that needs dedicated GPUs at scale and careful batching belongs on a platform built for that shape.</p>
 
                     <p>The trade Cloud Run makes is the most forgiving of the three. You keep full control of your application code and its container, and you give up almost all infrastructure operations. Its scaling behaviour also matches how many AI features actually behave: bursty traffic, long idle stretches, and a need to pay attention only when requests are flowing. The thing to understand is the boundary: Cloud Run manages the container, not the model. The model, its weights, and its serving performance remain your design decisions, even when the container running them is fully managed.</p>
 
@@ -96,7 +96,7 @@
 
                     <p>The three options are not rivals competing for the same job. In a real system they often appear together, each doing the part it is best at. A typical shape is an application on Cloud Run that receives a request, prepares it, and calls a model served by Vertex AI — with a GKE cluster alongside it for a specialised workload that needs custom serving or shared platform machinery. The boundaries between them are the boundaries of ownership: who manages the model, who manages the serving stack, and who manages the application around both.</p>
 
-                    <p>That is also why a choice made early is not a trap. The model itself is portable between homes that share the same foundations: the same model, the same prompts, and the same application logic can move from a prototype on Cloud Run to a managed endpoint on Vertex AI, or to a custom serving stack on GKE, as the workload's governance and scale requirements change. What changes is who owns the serving work, not what the model knows. So the useful question at the start is not which service wins, but which ownership you are ready to take on now — and which you would rather hand to Google until the workload earns the extra control.</p>
+                    <p>That is also why a choice made early is not a trap. The model itself is portable between homes that share the same foundations: the same open-weight model, the same prompts, and the same application logic can move from a prototype on Cloud Run to a managed endpoint on Vertex AI, or to a custom serving stack on GKE, as the workload's governance and scale requirements change. What changes is who owns the serving work, not what the model knows. So the useful question at the start is not which service wins, but which ownership you are ready to take on now — and which you would rather hand to Google until the workload earns the extra control.</p>
 
                     <h2>Choosing Without Regret</h2>
 
@@ -109,12 +109,12 @@
                         <li>
                             <strong>Google Cloud:</strong>
                             <a href="https://docs.cloud.google.com/vertex-ai/docs/start/introduction-unified-platform?hl=en" target="_blank" rel="noopener">
-                                Overview of Vertex AI
+                                Introduction to machine learning on Gemini platform
                             </a>
                         </li>
                         <li>
                             <strong>Google Cloud:</strong>
-                            <a href="https://docs.cloud.google.com/kubernetes-engine/docs/about" target="_blank" rel="noopener">
+                            <a href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/overview" target="_blank" rel="noopener">
                                 GKE overview
                             </a>
                         </li>

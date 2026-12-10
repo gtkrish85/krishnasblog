@@ -76,7 +76,7 @@
 
                     <p>The budget is the important idea. Without it, a single long prompt could take the GPU for itself while every other request waits. With a budget, long prompts are split into chunks and interleaved with decoding work, so no single request monopolises the hardware. The engine's documentation calls this chunked prefill.</p>
 
-                    <p>Memory is managed in blocks, too. The KV cache is stored in fixed-size blocks allocated as tokens are generated, rather than reserving a large space up front. That is PagedAttention, the idea vLLM was built around, covered in detail in the <a href="vllm-vs-slm-vs-llm">vLLM vs SLM vs LLM</a> post. The consequence: the engine can admit more requests and share blocks between requests that start from the same prompt.</p>
+                    <p>Memory is managed in blocks, too. The KV cache is stored in fixed-size blocks allocated as tokens are generated, rather than reserving a large space up front. That is PagedAttention, the idea vLLM was built around, covered in detail in the <a href="vllm-vs-slm-vs-llm">vLLM vs SLM vs LLM</a> post. The consequence: the engine can admit more requests. Sharing blocks between different requests that start from the same prompt is prefix caching, built on PagedAttention's blocks.</p>
 
                     <h2>Two Ways to Use the Same Engine</h2>
 
@@ -94,13 +94,13 @@
 
                     <p>Speculative decoding attacks the one-token-at-a-time pace of generation. A small, fast draft model proposes several tokens at once, and the large model checks them all in a single pass, keeping the ones it agrees with. When the draft is usually right, the large model produces several tokens for the cost of roughly one step. When it is usually wrong, the checking costs more than it saves — so the fit depends on the workload, not on the feature being switched on.</p>
 
-                    <p>Two more features change what the engine can serve rather than how fast it serves. Structured outputs constrain generation so the answer is guaranteed to match a shape — a JSON object, a choice from a list — instead of hoping the model produces valid JSON. Multi-LoRA serving lets one base model serve many small fine-tuned adapters at once, switching between them per request.</p>
+                    <p>Two more features change what the engine can serve rather than how fast it serves. Structured outputs constrain generation so the output is forced to follow a shape (syntactically) — a JSON object, a choice from a list — instead of hoping the model produces valid JSON. Multi-LoRA serving lets one base model serve many small fine-tuned adapters at once, switching between them per request.</p>
 
                     <h2>When One GPU Is Not Enough</h2>
 
                     <p>Some models do not fit on a single GPU, and some workloads need more throughput than one GPU can give. Tensor parallelism splits each layer across several GPUs on one machine; pipeline parallelism splits the model's layers into stages across GPUs, often across machines; data parallelism runs whole copies of the model side by side, each handling its own stream of requests. The trade-off is the communication between the pieces.</p>
 
-                    <p>A newer idea, still experimental in vLLM's documentation, is to split prefill and decode onto separate pools of machines — disaggregated serving. Prefill wants compute, decode wants memory bandwidth, and a pool tuned for one is a poor fit for the other. The documentation is explicit that this does not by itself raise total throughput; its value is in controlling the two latencies separately — how fast the first token arrives, and how steadily the following tokens come.</p>
+                    <p>A newer idea, still experimental in vLLM's documentation, is to split prefill and decode onto separate vLLM instances (often separate machines) — disaggregated serving. Prefill wants compute, decode wants memory bandwidth, and a pool tuned for one is a poor fit for the other. The documentation is explicit that this does not by itself raise total throughput; its value is in controlling the two latencies separately — how fast the first token arrives, and how steadily the following tokens come.</p>
 
                     <h2>vLLM or a Managed Service?</h2>
 

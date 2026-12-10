@@ -51,7 +51,7 @@
 
                     <p>That distinction matters because it decides where your attention should go. If you think of Vertex AI as a model, you will compare it with other models and miss the point. If you think of it as a platform, the right questions become obvious: which model do I want, how do I adapt it to my task, where does my data live, and how does the answer reach my users safely. Those are platform questions, and Vertex AI is the place on Google Cloud where they are answered together rather than assembled from separate services.</p>
 
-                    <p>The name has been in transition — product pages now say Gemini platform, and documentation says Gemini Enterprise Agent Platform — while the underlying platform and its identity roles still carry the Vertex AI name. Follow the capability, not the branding.</p>
+                    <p>The name has been in transition — since April 2026, product pages say Gemini platform, and documentation says Gemini Enterprise Agent Platform — while the underlying platform and its identity roles still carry the Vertex AI name. Follow the capability, not the branding.</p>
 
                     <div class="mermaid">
                         graph LR
@@ -82,7 +82,7 @@
 
                     <p>Prompting is the lightest approach: you craft the instructions that guide the model and give it examples of the behaviour you want. It costs nothing to change and nothing to undo, which makes it the right place to start for almost everything. Its limit is that it cannot teach the model anything it does not already know, and it cannot make the model remember your facts between requests. A prompt is a conversation, not a memory.</p>
 
-                    <p>Tuning is the heavier approach: you adapt the model itself by training it further on examples of your task. Vertex AI supports supervised fine-tuning for Gemini, where labelled examples teach the model a new skill or a specific style. Parameter-efficient tuning updates only a small subset of the model's parameters; full fine-tuning updates all of them. Tuning is the right tool when the behaviour you want is consistent and repeatable — a format, a tone, a skill — and the wrong tool when what you need is facts. A tuned model can learn to write like your support team, but it cannot learn your product's current pricing from tuning alone, because tuning teaches behaviour, not knowledge.</p>
+                    <p>Tuning is the heavier approach: you adapt the model itself by training it further on examples of your task. Vertex AI supports supervised fine-tuning for Gemini, where labelled examples teach the model a new skill or a specific style. For Gemini, supervised fine-tuning is adapter-based (parameter-efficient) — it learns additional parameters rather than updating the whole model; full fine-tuning, which updates all of the model's parameters, is the option documented for open models. Tuning is the right tool when the behaviour you want is consistent and repeatable — a format, a tone, a skill — and the wrong tool when what you need is facts. A tuned model can learn to write like your support team, but it cannot learn your product's current pricing from tuning alone, because tuning teaches behaviour, not knowledge.</p>
 
                     <p>Grounding is the third approach, and it is the one this post spends the most time on, because it is the one most often misunderstood. Grounding does not change the model at all. It changes what the model is allowed to look at before it answers.</p>
 
@@ -113,7 +113,7 @@
                         <li>
                             <strong>Google Cloud:</strong>
                             <a href="https://docs.cloud.google.com/vertex-ai/docs/start/introduction-unified-platform?hl=en" target="_blank" rel="noopener">
-                                Overview of Vertex AI
+                                Introduction to machine learning on Gemini platform
                             </a>
                         </li>
                         <li>
@@ -125,7 +125,7 @@
                         <li>
                             <strong>Google Cloud:</strong>
                             <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/grounding/grounding-with-vertex-ai-search" target="_blank" rel="noopener">
-                                Grounding with Vertex AI Search
+                                Grounding with agent search
                             </a>
                         </li>
                         <li>
@@ -136,8 +136,8 @@
                         </li>
                         <li>
                             <strong>Google Cloud:</strong>
-                            <a href="https://docs.cloud.google.com/vertex-ai/docs/predictions/autoscaling" target="_blank" rel="noopener">
-                                Scale inference nodes by using autoscaling (Vertex AI)
+                            <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/grounding/grounding-with-google-search" target="_blank" rel="noopener">
+                                Grounding with Google Search
                             </a>
                         </li>
                     </ul>

@@ -41,7 +41,7 @@
                 <h1>Hugging Face Explained: Models, Datasets, and the Hub</h1>
 
                 <div class="article-content">
-                    <p>Almost every open model you hear about — Qwen, Gemma, Llama, Mistral — ends up on Hugging Face sooner or later. That makes it tempting to think of Hugging Face as a download site. It is that, but the download is the least interesting part. Hugging Face is better understood as the shared library of open AI: the place where models, the data they were trained on, and the demos that show them working all live together, versioned and documented.</p>
+                    <p>The well-known open-weight families — Qwen, Gemma, Llama, Mistral — all publish on the Hub. That makes it tempting to think of Hugging Face as a download site. It is that, but the download is the least interesting part. Hugging Face is better understood as the shared library of open AI: the place where models, the data they were trained on, and the demos that show them working all live together, versioned and documented.</p>
 
                     <p>This post explains the pieces — the Hub, model cards, datasets, the Transformers library, Spaces, and the ways a model actually runs — as concepts, so you know what you are looking at and what to check before you trust it.</p>
 
@@ -78,7 +78,7 @@
 
                     <p>A model card describes what the model is for, what it was trained on, how it was evaluated, and — most importantly — what it cannot do. The Hub's own documentation puts it plainly: model cards exist to inform users of each model's limitations and biases. A card also carries structured metadata: the task the model performs, the languages it handles, the license it is released under, and any evaluation results the author chose to report.</p>
 
-                    <p>Reading a card is a skill, and the skill is mostly about what the card does not guarantee. The evaluation results on a card are self-reported by the author, not independently verified by the Hub. A license in the metadata is the legal term that decides whether you may use the model in a paid product — and a fine-tuned model usually inherits the obligations of the model it was built from, so the lineage matters as much as the license itself. Treat the card as the author's account of the model, and verify its claims against your own test.</p>
+                    <p>Reading a card is a skill, and the skill is mostly about what the card does not guarantee. The evaluation results on a card are self-reported by the author, not independently verified by the Hub. The licence named in the metadata is the starting point — read the licence itself before commercial use, since the licence text and any gated terms govern, not the metadata field alone — and check whether the base model's licence imposes conditions on derivatives, since that is not automatic, so the lineage matters as much as the licence itself. Treat the card as the author's account of the model, and verify its claims against your own test.</p>
 
                     <h2>Datasets: The Other Half of the Story</h2>
 
@@ -92,7 +92,7 @@
 
                     <p>Underneath the Hub sits a library, Transformers. It is the model-definition framework for machine learning models across text, vision, audio, and multimodal tasks: it defines each model once, and that definition is used for both inference and training. Training frameworks, inference engines, and local runtimes build on that definition instead of writing their own.</p>
 
-                    <p>The idea that makes this work is a unified interface. Hundreds of architectures are presented through the same structure, so switching from one model to another is mostly a change of name rather than a rewrite. Conceptually, every model is built from the same three parts: a tokenizer that turns raw text into the pieces the model reads, a transformer that turns those pieces into contextual representations, and a task-specific head that turns those into a prediction. The details differ wildly between architectures; the shape of the pipeline does not.</p>
+                    <p>The idea that makes this work is a unified interface. Hundreds of architectures are presented through the same structure, so switching from one model to another is mostly the same loading code rather than a rewrite. Conceptually, for a typical text-classification pipeline, a model is built from three parts: a tokenizer that turns raw text into the pieces the model reads, a transformer that turns those pieces into contextual representations, and a task-specific head that turns those into a prediction. The details differ wildly between architectures — vision and audio models use a feature extractor or image processor rather than a tokenizer, and generative models have no task-specific head in this sense — so this is a shape for text models, not a universal one.</p>
 
                     <p>That shared definition is why the ecosystem fits together. A model defined in Transformers can be fine-tuned with the same library, served by an inference engine that reads the same definition, or run locally by a runtime that ports it. The library is the common language the rest of open AI speaks — a library for working with models, not a place to run them at scale; serving thousands of users is a different job, handed to serving engines.</p>
 
@@ -100,13 +100,13 @@
 
                     <p>Spaces are the Hub's answer to a simple problem: a model page can tell you what a model does, but only a working demo can show you. A Space is a small application hosted on the Hub that demonstrates a model directly in your browser. It is a repository like the others — your application code lives in Git, and each new commit rebuilds and restarts the app — but what it contains is a running program, not a file to download.</p>
 
-                    <p>Spaces come in a few shapes. The most common are built with Gradio or Streamlit, the Python frameworks for interactive demos; others are plain static pages, or any application packaged as a Docker container. A Space can run a model from the Hub itself, or call an external service, so a demo does not prove the model behind it is the one named on the page — another reason to read the card. Spaces can be public, protected, or private, and they keep secrets such as tokens in settings rather than in the code.</p>
+                    <p>Spaces come in a few shapes. The most common are built with Gradio; others are plain static pages, or Docker apps (including Streamlit, which runs as a Docker-based application). A Space can run a model from the Hub itself, or call an external service, so a demo does not prove the model behind it is the one named on the page — another reason to read the card. Spaces can be public, protected, or private, and they keep secrets such as tokens in settings rather than in the code.</p>
 
                     <h2>Running a Model: Three Routes, Three Owners</h2>
 
                     <p>A model repository on the Hub is not itself a running service. To get answers out of a model, something has to run it, and Hugging Face offers three routes that differ mainly in who owns what.</p>
 
-                    <p>The first route is Inference Providers: a shared serverless API that routes your requests to partner providers through one interface. You send a request, a provider runs the model, and you get an answer back, without managing any infrastructure. The trade is control: you do not choose the hardware, and the model must be one the providers support. It is the fastest way to call a model from an application, and the route where you own the least.</p>
+                    <p>The first route is Inference Providers: a shared serverless API that routes your requests to partner providers through one interface. You send a request, a provider runs the model, and you get an answer back, without managing any infrastructure. The trade is control: you do not choose the hardware — by default Hugging Face routes across providers, though you can pin one — and the model must be one the providers support. It is the fastest way to call a model from an application, and the route where you own the least.</p>
 
                     <p>The second route is Inference Endpoints: a dedicated, managed deployment of a model from the Hub, on infrastructure Hugging Face manages for you. An endpoint is yours alone — it autoscales with traffic, and it supports the open-source inference engines, including vLLM. The trade is the opposite of the serverless route: you have a deployment to watch and a bill that follows the hardware, but a deployment that behaves the way you configured it, for a model you chose.</p>
 
@@ -136,8 +136,8 @@
                         </li>
                         <li>
                             <strong>Hugging Face:</strong>
-                            <a href="https://huggingface.co/docs/datasets/quickstart" target="_blank" rel="noopener">
-                                Datasets quickstart
+                            <a href="https://huggingface.co/docs/hub/datasets-cards" target="_blank" rel="noopener">
+                                Dataset cards on the Hub
                             </a>
                         </li>
                         <li>
@@ -150,6 +150,18 @@
                             <strong>Hugging Face:</strong>
                             <a href="https://huggingface.co/docs/inference-endpoints/index" target="_blank" rel="noopener">
                                 Inference Endpoints documentation
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Hugging Face:</strong>
+                            <a href="https://huggingface.co/docs/inference-providers/index" target="_blank" rel="noopener">
+                                Inference Providers documentation
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Hugging Face:</strong>
+                            <a href="https://huggingface.co/docs/hub/model-cards" target="_blank" rel="noopener">
+                                Model cards on the Hub
                             </a>
                         </li>
                     </ul>
