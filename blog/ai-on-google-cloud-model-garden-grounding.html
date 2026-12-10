@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How AI Fits Together on Google Cloud: Vertex AI, Model Garden, and Grounding - Krishna</title>
+    <meta name="description"
+        content="Vertex AI is the platform, Model Garden is the catalogue inside it, and grounding is how a model answers from your knowledge instead of its memory — the concepts, not a tutorial.">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    <!-- Mermaid.js for Diagrams -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="../index" class="logo">Krishna.</a>
+            <nav>
+                <ul>
+                    <li><a href="../index">Home</a></li>
+                    <li><a href="../about">About</a></li>
+                    <li><a href="../projects">Projects</a></li>
+                </ul>
+            </nav>
+        </header>
+        <img src="../blog-banner.webp" alt="Krishna's Blog — AI, Technology &amp; Software Engineering" style="width: 100%; height: auto; display: block; border-radius: 8px; margin: 16px 0;">
+
+
+        <main>
+            <article>
+                <div class="article-meta">
+                    <a href="../index" class="back-link">&larr; Back to Home</a>
+                    <p>February 5, 2026 &bull; AI on Google Cloud</p>
+                </div>
+
+                <h1>How AI Fits Together on Google Cloud: Vertex AI, Model Garden, and Grounding</h1>
+
+                <div class="article-content">
+                    <p>Open the Google Cloud console to build something with AI and you meet three names at once: Vertex AI, Model Garden, and grounding. They are not rivals. They are layers of one idea: Vertex AI is the platform, Model Garden is the catalogue of models that live on it, and grounding is the way a model answers from knowledge it can point to, instead of from memory alone.</p>
+
+                    <p>This post is about the shape of the thing, not how to operate it. There are no setup instructions here — the point is to know what each piece is for, so that when you do build, you are choosing deliberately rather than copying a configuration you do not yet understand.</p>
+
+                    <h2>Vertex AI: The Platform, Not a Model</h2>
+
+                    <p>The first confusion to clear up is the most common one: Vertex AI is not a model. It is Google Cloud's managed platform for the whole life of a machine learning model — discovering one, testing it, adapting it to your task, deploying it, and watching it in production. A model is a guest on that platform. The platform is what surrounds the guest: identity and access control, private networking boundaries, audit logging, evaluation, monitoring, and the plumbing that connects a model to your data and your application.</p>
+
+                    <p>That distinction matters because it decides where your attention should go. If you think of Vertex AI as a model, you will compare it with other models and miss the point. If you think of it as a platform, the right questions become obvious: which model do I want, how do I adapt it to my task, where does my data live, and how does the answer reach my users safely. Those are platform questions, and Vertex AI is the place on Google Cloud where they are answered together rather than assembled from separate services.</p>
+
+                    <p>The name has been in transition — product pages now say Gemini platform, and documentation says Gemini Enterprise Agent Platform — while the underlying platform and its identity roles still carry the Vertex AI name. Follow the capability, not the branding.</p>
+
+                    <div class="mermaid">
+                        graph LR
+                        User[Your application] --> Vertex[Vertex AI: the platform]
+                        Vertex --> Garden[Model Garden: the catalogue]
+                        Vertex --> Ground[Grounding: your knowledge]
+                        Vertex --> Serve[Managed serving &amp; governance]
+                        Garden --> Models[Gemini, partner &amp; open models]
+                        Ground --> Sources[Google Search &amp; your documents]
+
+                        style Vertex fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+                        style Garden fill:#f3e5f5,stroke:#4a148c
+                        style Ground fill:#e8f5e9,stroke:#1b5e20
+                        style Serve fill:#fff3e0,stroke:#e65100
+                    </div>
+
+                    <h2>Model Garden: A Catalogue, Not a Shelf of Equals</h2>
+
+                    <p>Model Garden is the catalogue inside Vertex AI: a single searchable library where you browse, test, and deploy models from Google, from partners, and from the open-source community, without leaving your project or its security controls. Every model has a card that explains what it does, how it is licensed, what it is intended for, and the ways you can run it. The card is where the real decision happens, long before any deployment.</p>
+
+                    <p>The catalogue groups its models by who built them, and that grouping tends to decide how you will run each one. Google's first-party models — the Gemini family, Imagen, Veo, and others — are generally available as a fully managed API, so there is nothing to deploy. Partner models, such as Claude and Mistral, are offered the same way, as managed model-as-a-service APIs. Open models — Gemma, Llama, and others — can be used that way too, or deployed yourself onto a managed endpoint when you need that control.</p>
+
+                    <p>That difference — managed API versus self-deployed endpoint — is the most important thing a model card tells you, after the licence. A managed API means the model is served for you and you never see its machinery. A self-deployed model means you take on the serving work in exchange for control over where the model runs. You are not choosing a model in isolation; you are choosing a model and a way of running it, together.</p>
+
+                    <h2>Three Ways to Make a Model Yours</h2>
+
+                    <p>Once you have picked a model, the next question is how to make it behave the way your task needs. There are three broad approaches, and they answer different problems. Confusing them is the source of most wasted effort in AI projects, because each one is powerful for the problem it fits and disappointing for the ones it does not.</p>
+
+                    <p>Prompting is the lightest approach: you craft the instructions that guide the model and give it examples of the behaviour you want. It costs nothing to change and nothing to undo, which makes it the right place to start for almost everything. Its limit is that it cannot teach the model anything it does not already know, and it cannot make the model remember your facts between requests. A prompt is a conversation, not a memory.</p>
+
+                    <p>Tuning is the heavier approach: you adapt the model itself by training it further on examples of your task. Vertex AI supports supervised fine-tuning for Gemini, where labelled examples teach the model a new skill or a specific style. Parameter-efficient tuning updates only a small subset of the model's parameters; full fine-tuning updates all of them. Tuning is the right tool when the behaviour you want is consistent and repeatable — a format, a tone, a skill — and the wrong tool when what you need is facts. A tuned model can learn to write like your support team, but it cannot learn your product's current pricing from tuning alone, because tuning teaches behaviour, not knowledge.</p>
+
+                    <p>Grounding is the third approach, and it is the one this post spends the most time on, because it is the one most often misunderstood. Grounding does not change the model at all. It changes what the model is allowed to look at before it answers.</p>
+
+                    <h2>Grounding: Answers With Something to Point To</h2>
+
+                    <p>A model on its own answers from what it learned during training. That knowledge is broad, impressive, and frozen in time — and it is the reason models sometimes answer confidently about things that have changed, or about facts that were never in their training at all. Grounding fixes that by connecting the model to a source of knowledge at the moment it answers, so the response is built from retrieved material rather than from memory alone.</p>
+
+                    <p>There are two kinds of grounding source on Vertex AI. Grounding with Google Search connects the model to world knowledge: current events, public facts, anything the web knows — and it can decide for itself, per question, whether a search is needed, a technique Google calls dynamic retrieval. Grounding with Vertex AI Search connects the model to your own documents in a Vertex AI Search data store. The model retrieves the relevant passages first, then generates an answer from them, with citations showing where each fact came from.</p>
+
+                    <p>The conceptual shape is the same in both cases. A question arrives. Before the model answers, a retrieval step fetches the most relevant material from the chosen source. That material is placed alongside the question, and the model generates its answer from the two together. This is retrieval-augmented generation — RAG — and grounding is Google's name for the same idea as a platform capability. The retrieval step is what makes the answer checkable: if the answer is wrong, you can look at what was retrieved and see whether the source was wrong, the retrieval missed, or the model misread it.</p>
+
+                    <p>Grounding has a limit worth stating plainly: it improves answers about facts, and does nothing for questions that are not about facts. A creative brief or a brainstorm needs no grounding, and adding a retrieval step only adds delay. Use grounding where accuracy and traceability matter — support answers drawn from product documentation, questions answered from company policy — and that is where it earns its place.</p>
+
+                    <h2>Where Your Data Lives</h2>
+
+                    <p>Underneath all three layers sits a question that is easy to postpone and expensive to get wrong: where does your data live, and who can reach it. On Vertex AI, your documents stay in your project, inside the identity and networking boundaries you set. A grounding data store points at your content, and the model reads from it through the platform's own controls, not by copying your data into the model. Tuning data is likewise data you provide for a training job, and the tuned model that comes out of it is yours, served inside your project.</p>
+
+                    <p>The mental model to keep is simple: the model is a visitor to your data, not the other way around. Your documents are consulted, per request, under your project's controls, without being absorbed into a shared model. That is what makes grounding and tuning safe to use with enterprise content in a way that pasting documents into a public chatbot never was.</p>
+
+                    <h2>Putting It Together</h2>
+
+                    <p>So the shape of AI on Google Cloud, in one picture, is this. Vertex AI is the platform that holds everything together. Model Garden is the catalogue where you choose a model and a way of running it. Prompting shapes the model's behaviour in the moment; tuning shapes the model itself for a repeatable skill; grounding connects the model to knowledge it can cite. Around all of it sit the platform's controls — identity, networking, audit, evaluation — that decide who can call the model and what data it may see.</p>
+
+                    <p>The order matters. Choose the knowledge first — what the model needs to know, and where that knowledge lives — and the model choice usually follows, because the task decides which model fits. A support assistant grounded in your documentation needs a fast, reliable model and a good retrieval setup far more than the deepest reasoning tier. Start from the task, then the knowledge, then the model — and the platform stops looking like a maze of product names and starts looking like a set of choices you can make in order.</p>
+
+                    <h2>References</h2>
+                    <ul>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://docs.cloud.google.com/vertex-ai/docs/start/introduction-unified-platform?hl=en" target="_blank" rel="noopener">
+                                Overview of Vertex AI
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/tune-models" target="_blank" rel="noopener">
+                                Introduction to tuning
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/grounding/grounding-with-vertex-ai-search" target="_blank" rel="noopener">
+                                Grounding with Vertex AI Search
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://cloud.google.com/generative-ai-app-builder/docs/grounded-gen" target="_blank" rel="noopener">
+                                Generate grounded answers with RAG
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://docs.cloud.google.com/vertex-ai/docs/predictions/autoscaling" target="_blank" rel="noopener">
+                                Scale inference nodes by using autoscaling (Vertex AI)
+                            </a>
+                        </li>
+                    </ul>
+
+                    <p><em>Last updated: February 5, 2026.</em></p>
+                </div>
+                <!-- Social Interaction Section -->
+                <div class="interaction-section">
+                    <div class="share-container">
+                        <h3>Share this post</h3>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn twitter" onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(document.title) + '&url=' + encodeURIComponent(window.location.href), '_blank', 'width=550,height=420'); return false;">Share on X</a>
+                            <a href="#" class="share-btn linkedin" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href), '_blank', 'width=550,height=420'); return false;">Share on LinkedIn</a>
+                            <button onclick="navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied to clipboard!')).catch(() => alert('Failed to copy link'));" class="share-btn">Copy Link</button>
+                        </div>
+                    </div>
+
+                    <div class="comments-container">
+                        <h3>Comments & Reactions</h3>
+                        <script src="https://giscus.app/client.js"
+                            data-repo="gtkrish85/krishnasblog"
+                            data-repo-id="R_kgDORIInsQ"
+                            data-category="General"
+                            data-category-id="DIC_kwDORIInsQ4CmYfw"
+                            data-mapping="pathname"
+                            data-strict="0"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="bottom"
+                            data-theme="light"
+                            data-lang="en"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                    </div>
+                </div>
+</article>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Krishna. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+
+</html>

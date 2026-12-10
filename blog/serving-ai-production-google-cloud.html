@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serving AI in Production on Google Cloud: Scaling, Safety, and Cost Concepts - Krishna</title>
+    <meta name="description"
+        content="What changes when an AI feature leaves the prototype: scaling to zero versus always-on, safety layers, observability, and the cost drivers that matter — the concepts, not a tutorial.">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    <!-- Mermaid.js for Diagrams -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="../index" class="logo">Krishna.</a>
+            <nav>
+                <ul>
+                    <li><a href="../index">Home</a></li>
+                    <li><a href="../about">About</a></li>
+                    <li><a href="../projects">Projects</a></li>
+                </ul>
+            </nav>
+        </header>
+        <img src="../blog-banner.webp" alt="Krishna's Blog — AI, Technology &amp; Software Engineering" style="width: 100%; height: auto; display: block; border-radius: 8px; margin: 16px 0;">
+
+
+        <main>
+            <article>
+                <div class="article-meta">
+                    <a href="../index" class="back-link">&larr; Back to Home</a>
+                    <p>March 5, 2026 &bull; AI on Google Cloud</p>
+                </div>
+
+                <h1>Serving AI in Production on Google Cloud: Scaling, Safety, and Cost Concepts</h1>
+
+                <div class="article-content">
+                    <p>Getting an AI feature to answer once is a demo. Getting it to answer reliably, safely, and affordably for real users, day after day, is production — and it is a different problem from the one the prototype solved. The model that impressed everyone in a notebook now has to cope with traffic that arrives in bursts, prompts that try to break it, and a bill that grows with every request.</p>
+
+                    <p>This post is about that surrounding work on Google Cloud: how serving scales, where safety belongs, what you need to see when something goes wrong, and what actually drives cost. As before, there are no setup instructions here — the point is to understand the concepts well enough that the production decisions make sense before you make them.</p>
+
+                    <h2>The Prototype Trap</h2>
+
+                    <p>A prototype hides almost every production concern by accident. One person uses it, so traffic is gentle. The prompts are friendly, so safety is never tested. The answers are read by the person who wrote the prompt, so mistakes are caught by a human in the loop. None of those conditions survive contact with real users, and the gap between prototype and production is mostly the work of replacing each accidental protection with a deliberate one.</p>
+
+                    <p>The useful way to think about production is as three questions asked at once: can the system handle the traffic, can it be trusted with the traffic it receives, and can you tell what it is doing. Scaling, safety, and observability answer those questions, and cost is what happens when the answers are out of balance.</p>
+
+                    <div class="mermaid">
+                        graph LR
+                        Request[User request] --> Scale[Scaling: enough capacity, not too much]
+                        Scale --> Safety[Safety: screen the prompt &amp; the answer]
+                        Safety --> Model[Model: the answer]
+                        Model --> Observe[Observability: logs, metrics &amp; traces]
+                        Observe --> Cost[Cost: what the traffic actually drives]
+
+                        style Scale fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+                        style Safety fill:#f3e5f5,stroke:#4a148c
+                        style Model fill:#e8f5e9,stroke:#1b5e20
+                        style Observe fill:#fff3e0,stroke:#e65100
+                        style Cost fill:#fbe9e7,stroke:#bf360c
+                    </div>
+
+                    <h2>Scaling: To Zero, Always On, or Somewhere Between</h2>
+
+                    <p>Scaling is the question of how much serving capacity is running at any moment, and the honest answer for most AI features is that it varies wildly. A support assistant is quiet overnight and busy after a product launch. An internal tool is used in bursts during working hours and not at all on weekends. The serving layer has to absorb that shape without dropping requests or paying for capacity that sits idle.</p>
+
+                    <p>Cloud Run is the clearest illustration of one end of the spectrum. By default, a Cloud Run service scales to zero when nobody is calling it: the last container is removed, and a new one starts on demand when the next request arrives. That fits bursty, intermittent features, because you are not paying for idle capacity. Its cost is the cold start — the first request after a quiet period waits while a container starts — and the remedy, keeping a minimum number of instances warm, trades payment for readiness.</p>
+
+                    <p>Vertex AI endpoints sit at the other end of the same question. A deployed model runs on replicas, and you set a minimum and a maximum number, with autoscaling moving between them as demand changes. The minimum is always running, so there is no cold start of the Cloud Run kind — but no free idle either. Vertex AI also offers a scale-to-zero option, so the same trade exists here in a different form.</p>
+
+                    <p>The mistake to avoid is treating the maximum as a safety net you never have to think about. A maximum that is too low turns a traffic spike into failed requests. A maximum that is too high turns a spike — or a runaway client retrying failures — into a bill that grows without a ceiling. The maximum is a business decision as much as a technical one: how much traffic are you willing to serve at once, and what should happen to the rest.</p>
+
+                    <h2>Safety Belongs in Layers, Not in One Place</h2>
+
+                    <p>Safety in production is not a single filter. It is a set of layers, each catching what the others miss, and understanding where each layer lives is what makes the whole thing trustworthy.</p>
+
+                    <p>The first layer is built into the model itself. Gemini models carry safety settings that screen for categories such as hate speech, harassment, dangerous content, and sexually explicit material, with thresholds you can tune per request, and some protections cannot be switched off at all. Their limit is that they see only the model's own view of the request — they cannot know your policies, your data, or what counts as sensitive in your business.</p>
+
+                    <p>The second layer is Model Armor, Google Cloud's dedicated guardrail service, which screens prompts before they reach the model and responses after the model answers. Its filters cover the risks the model's own settings do not reach on their own: prompt injection and jailbreak attempts, sensitive data such as card numbers and credentials, malicious links, and the same responsibility categories as the built-in filters. It can be set to inspect only, or to inspect and block, and it can be wired directly into Vertex AI, so every call to a Gemini endpoint in a project passes through the same screening. That wiring matters: a safety layer each application must opt into will eventually be forgotten by one of them, while a layer wired into the platform applies to everything.</p>
+
+                    <p>The third layer is your own application logic, and it is the one only you can build. It is the checks that know your business: that a support answer cites a real document, that a generated summary stays within the facts it was given, that a user can only ask about the data they are allowed to see. Grounding, covered in the previous post in this series, is part of this layer: an answer built from retrieved documents is checkable in a way that an answer built from memory is not. Think of safety as a stack — model filters, Model Armor, and your own checks — where each layer assumes the others might miss something, and the system is safe because of the combination, not because any single layer is perfect.</p>
+
+                    <h2>Observability: Seeing What the Model Did</h2>
+
+                    <p>When an AI feature misbehaves in production, the first question is always the same: what actually happened. Answering it requires observability — the logs, metrics, and traces that let you reconstruct a request after the fact — and AI systems need more of it than ordinary services, because their failures are subtler. A web service fails loudly, with an error code. A model fails quietly, with a plausible-sounding answer that is wrong.</p>
+
+                    <p>The minimum worth having is the shape of every request: when it arrived, which model answered it, how long it took, and whether it succeeded. On top of that sit the health signals — request volume, latency, failure rate — and the signals specific to AI: how often safety filters fire, how often grounding retrieves nothing useful, how often users rephrase a question. Each is a question you will want answered at some point, and the time to make sure the answer is recorded is before launch, not during the incident that needs it.</p>
+
+                    <p>There is also a habit worth building early: sampling real traffic for review. A small, regular sample of prompts and answers, read by a human, catches drift that no dashboard will show — a model that has started answering in a different tone, or a retrieval source that has gone stale. Evaluation is not a one-time test before launch; it is an ongoing practice of looking at what the system actually does.</p>
+
+                    <h2>What Actually Drives Cost</h2>
+
+                    <p>Cost in production AI is driven by a handful of concepts, and understanding them matters more than any price list, because prices change and the concepts do not. The first driver is volume: every request consumes model work, and the total grows with the number of requests. The second is length: a long prompt and a long answer consume more work than a short pair, so a feature that pastes a whole document into every prompt pays for that document on every request. Grounding that retrieves a few relevant passages instead of a whole document is a cost decision as well as a quality one.</p>
+
+                    <p>The third driver is readiness: the capacity you keep warm so requests are answered quickly. Minimum replicas on an endpoint and minimum instances on Cloud Run are both readiness you pay for during quiet periods. The fourth is the model itself: a deeper reasoning tier does more work per request than a faster tier, so routing every request to the deepest model pays for reasoning most requests do not need.</p>
+
+                    <p>Put together, the cost picture is a set of dials, not a single number: how many requests, how long each one is, how much capacity stays warm, and which model answers. The discipline is to watch all four, and to make each one a deliberate choice rather than a default that was never revisited.</p>
+
+                    <h2>Production as a Mindset</h2>
+
+                    <p>None of this is glamorous, and that is the point. Production AI is mostly the unglamorous work of deciding, in advance, what happens when traffic spikes, when a prompt tries to break the rules, when an answer is wrong, and when the bill arrives. The model is the smallest part of that work. The platform around it — scaling, safety, observability, cost — is where a feature earns the right to be called production.</p>
+
+                    <p>If there is one idea to carry from this series, it is this: choose the ownership first. Decide what you want to own and what you want Google to own, decide what knowledge the model may use and where that knowledge lives, and decide what you will watch and what you will pay for. The services — Vertex AI, Model Garden, Cloud Run, GKE — are the places those decisions land. Make the decisions in order, and the services stop being a maze and start being a map.</p>
+
+                    <h2>References</h2>
+                    <ul>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://docs.cloud.google.com/vertex-ai/docs/predictions/autoscaling" target="_blank" rel="noopener">
+                                Scale inference nodes by using autoscaling (Vertex AI)
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://docs.cloud.google.com/run/docs/about-instance-autoscaling" target="_blank" rel="noopener">
+                                About instance autoscaling in Cloud Run services
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://cloud.google.com/run/docs/overview/what-is-cloud-run" target="_blank" rel="noopener">
+                                What is Cloud Run
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://docs.cloud.google.com/model-armor/model-armor-vertex-integration" target="_blank" rel="noopener">
+                                Model Armor integration with Vertex AI
+                            </a>
+                        </li>
+                        <li>
+                            <strong>Google Cloud:</strong>
+                            <a href="https://docs.cloud.google.com/vertex-ai/docs/start/introduction-unified-platform?hl=en" target="_blank" rel="noopener">
+                                Overview of Vertex AI
+                            </a>
+                        </li>
+                    </ul>
+
+                    <p><em>Last updated: March 5, 2026.</em></p>
+                </div>
+                <!-- Social Interaction Section -->
+                <div class="interaction-section">
+                    <div class="share-container">
+                        <h3>Share this post</h3>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn twitter" onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(document.title) + '&url=' + encodeURIComponent(window.location.href), '_blank', 'width=550,height=420'); return false;">Share on X</a>
+                            <a href="#" class="share-btn linkedin" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href), '_blank', 'width=550,height=420'); return false;">Share on LinkedIn</a>
+                            <button onclick="navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied to clipboard!')).catch(() => alert('Failed to copy link'));" class="share-btn">Copy Link</button>
+                        </div>
+                    </div>
+
+                    <div class="comments-container">
+                        <h3>Comments & Reactions</h3>
+                        <script src="https://giscus.app/client.js"
+                            data-repo="gtkrish85/krishnasblog"
+                            data-repo-id="R_kgDORIInsQ"
+                            data-category="General"
+                            data-category-id="DIC_kwDORIInsQ4CmYfw"
+                            data-mapping="pathname"
+                            data-strict="0"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="bottom"
+                            data-theme="light"
+                            data-lang="en"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                    </div>
+                </div>
+</article>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Krishna. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+
+</html>
