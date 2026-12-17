@@ -36,7 +36,7 @@
                 <h1>Gemini Carbon <small>vs</small> Hydrogen <small>vs</small> Neon <small>vs</small> Argon: One Family, Different Jobs</h1>
 
                 <div class="article-content">
-                    <p style="border-left: 4px solid #888; padding: 12px 16px; background: #f7f7f7;"><strong>Correction (December 10, 2026):</strong> Since this post was published, Google has deprecated Gemini 4 Argon. Effective December 15, 2026, Argon will no longer be available to select in Google AI Studio, and API requests to <code>gemini-4-argon</code> will automatically route to <code>gemini-4-carbon</code>. See Google&rsquo;s <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener">Gemini API models page</a>.</p>
+                    <p style="border-left: 4px solid #888; padding: 12px 16px; background: #f7f7f7;"><strong>Correction (December 10, 2026; updated December 17, 2026):</strong> Since this post was published, Google has deprecated Gemini 4 Argon. Effective December 15, 2026, Argon is no longer available to select in Google AI Studio. API requests to <code>gemini-4-argon</code> from existing projects automatically route to <code>gemini-4-carbon</code> at Carbon rates, and new projects cannot call <code>gemini-4-argon</code>. See Google&rsquo;s <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener">Gemini API models page</a>.</p>
 
                     <p>Google shipped the Gemini family in quick succession, and the naming is the tell. Argon arrived first, Carbon followed, then Hydrogen, and Neon is the newest. They are not successive versions of the same model getting steadily better. They are different answers to the same question: how much thinking should a task buy, and how fast should it finish?</p>
 
@@ -124,7 +124,7 @@
 
                     <p><strong>Safety.</strong> All models in the family share the same safety stack, and the two newest — Carbon and Neon — both record strong results on prompt-injection resistance and on cheating evaluations. Neon&#x27;s advance is not a higher ceiling but a wider door: it declines far less legitimate work than Carbon while keeping the same protections, and Google reports low rates of misalignment and shortcut-taking in its internal evaluations.</p>
 
-                    <p><strong>Access.</strong> This is the starkest contrast in the family. Hydrogen is available to everyone. Argon and Carbon are paid-tier models. Neon is paid-tier too, but unlike Carbon at launch, it shipped to all of its surfaces on day one, with no Fairwind-only window for the base model. The cyber variant is the exception.</p>
+                    <p><strong>Access.</strong> This is the starkest contrast in the family. Hydrogen is available to everyone. Carbon is a paid-tier model. Argon was paid-tier before its December 15, 2026 deprecation (see correction note). Neon is paid-tier too, but unlike Carbon at launch, it shipped to all of its surfaces on day one, with no Fairwind-only window for the base model. The cyber variant is the exception.</p>
 
                     <h2>Real-life use cases</h2>
 
@@ -171,7 +171,7 @@
 <li><strong>Everyday coding, batch fixes, document checks, and agent loops that run all day:</strong> Hydrogen. It is the cheapest to run, the fastest to finish, and the easiest to try. Its strength is repetitive agentic work, and it is good at that work, not just cheap at it.</li>
 <li><strong>Complex coding, analytical reasoning, and production agent workflows that run often:</strong> Neon. It is the new default for work that is too hard for Hydrogen and too frequent for Carbon. The caveat is launch-day freshness: independent tracking was incomplete at launch, and the cost-per-task advantage needs to be tested on your own workloads, not just on Google&#x27;s benchmark set.</li>
 <li><strong>The hardest long-horizon projects, multi-day engineering, and open-ended research:</strong> Carbon. Nothing else in the family is built to spend this much thinking per turn, and its security work still sets the bar for defensive work. But Google reports Neon performs comparably on several cyber measures at lower cost per task, so Carbon&#x27;s case rests on whether its deeper thinking shows up on tasks Neon cannot finish.</li>
-<li><strong>Already on Argon:</strong> check what Neon does to your workload before renewing anything. Argon is still available through the API, but in the Gemini app Neon now holds the Deeper analysis slot Argon used to hold.</li>
+<li><strong>Already on Argon:</strong> existing-project API requests to <code>gemini-4-argon</code> now route to Carbon, and new projects cannot call it &mdash; check what Neon or Carbon does to your workload before renewing anything built on Argon.</li>
 </ul>
 
                     <h2>Open questions</h2>
@@ -179,7 +179,7 @@
                     <ul>
 <li>Does Neon&#x27;s launch-day lead survive independent replication? Google&#x27;s figures are self-reported on benchmarks Google selected, and independent evaluators had only just begun to add Neon to their public leaderboards at launch.</li>
 <li>Does the cost-per-task advantage hold on your workloads, or only on Google&#x27;s benchmark set? The claim is a Google estimate at the default thinking level, and cost per task depends on your tasks, not theirs.</li>
-<li>What happens to Argon? Neon replaces it in the app picker, the API story is unchanged for now, but a model with no unique role in the family rarely stays long.</li>
+<li>How do existing Argon workloads behave now that API requests route to Carbon at Carbon rates &mdash; and is Neon the better landing spot for the broad-middle work Argon used to do?</li>
 <li>When Carbon&#x27;s price rises after its introductory period, does anyone still pick it over Neon for non-cyber work? The answer depends on whether Carbon&#x27;s deeper thinking shows up on tasks Neon cannot finish, and no published benchmark settles that yet.</li>
 </ul>
 
